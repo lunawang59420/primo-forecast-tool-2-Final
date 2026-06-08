@@ -113,7 +113,6 @@
         <div class="oh-val" id="mechLabel">UGC SWEEPS &amp; CONTEST</div>
       </div>
 
-      <!-- BASE: Sweepstakes / Receipt -->
       <div id="baseSection">
         <div class="metric-grid" style="margin-bottom:10px;">
           <div class="mc">
@@ -141,56 +140,25 @@
         </div>
       </div>
 
-      <!-- RANGE: All other mechanics -->
       <div id="rangeSection" style="display:none;">
         <div style="margin-bottom:10px;">
           <div class="sc-title">Low (conservative)</div>
           <div class="metric-grid">
-            <div class="mc">
-              <div class="ml">CPE</div>
-              <div class="mv" id="lowCPE">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">CPA</div>
-              <div class="mv" id="lowCPA">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">Forecast entries</div>
-              <div class="mv" id="lowEnt">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">Forecast members</div>
-              <div class="mv" id="lowMem">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">Members / day</div>
-              <div class="mv" id="lowMpD">—</div>
-            </div>
+            <div class="mc"><div class="ml">CPE</div><div class="mv" id="lowCPE">—</div></div>
+            <div class="mc"><div class="ml">CPA</div><div class="mv" id="lowCPA">—</div></div>
+            <div class="mc"><div class="ml">Forecast entries</div><div class="mv" id="lowEnt">—</div></div>
+            <div class="mc"><div class="ml">Forecast members</div><div class="mv" id="lowMem">—</div></div>
+            <div class="mc"><div class="ml">Members / day</div><div class="mv" id="lowMpD">—</div></div>
           </div>
         </div>
         <div>
           <div class="sc-title">High (optimistic)</div>
           <div class="metric-grid">
-            <div class="mc">
-              <div class="ml">CPE</div>
-              <div class="mv" id="highCPE">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">CPA</div>
-              <div class="mv" id="highCPA">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">Forecast entries</div>
-              <div class="mv" id="highEnt">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">Forecast members</div>
-              <div class="mv" id="highMem">—</div>
-            </div>
-            <div class="mc">
-              <div class="ml">Members / day</div>
-              <div class="mv" id="highMpD">—</div>
-            </div>
+            <div class="mc"><div class="ml">CPE</div><div class="mv" id="highCPE">—</div></div>
+            <div class="mc"><div class="ml">CPA</div><div class="mv" id="highCPA">—</div></div>
+            <div class="mc"><div class="ml">Forecast entries</div><div class="mv" id="highEnt">—</div></div>
+            <div class="mc"><div class="ml">Forecast members</div><div class="mv" id="highMem">—</div></div>
+            <div class="mc"><div class="ml">Members / day</div><div class="mv" id="highMpD">—</div></div>
           </div>
         </div>
       </div>
@@ -236,8 +204,8 @@ function calc(){
       document.getElementById('baseMem').textContent=fmt(Math.round(mem));
       document.getElementById('baseMpD').textContent=fmt(Math.round(mem/dur));
     } else {
-      const lowEnt=total/LOW_CPE,lowMem=total/LOW_CPA;
-      const highEnt=total/HIGH_CPE,highMem=total/HIGH_CPA;
+      const lowEnt=total/HIGH_CPE,lowMem=total/HIGH_CPA;
+      const highEnt=total/LOW_CPE,highMem=total/LOW_CPA;
       document.getElementById('lowCPE').textContent=fmtC(LOW_CPE);
       document.getElementById('lowCPA').textContent=fmtC(LOW_CPA);
       document.getElementById('lowEnt').textContent=fmt(Math.round(lowEnt));
